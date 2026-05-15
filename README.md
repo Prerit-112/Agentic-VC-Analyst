@@ -1,11 +1,11 @@
 ﻿# Agentic VC Analyst
 
-Autonomous MCP-backed diligence agent (`PLAN.md`) with Gemini + OpenAI, SearchApi.io web search, Streamlit dashboard, and a plain-language agent activity ledger.
+Autonomous MCP-backed diligence agent with Gemini + OpenAI, SearchApi.io web search, Streamlit dashboard, and a plain-language agent activity ledger.
 
 ## Quick start
 
 ```bash
-cd Assignment 5
+cd folder
 python -m venv .venv
 .venv/Scripts/activate        # PowerShell / cmd
 pip install -r requirements.txt
@@ -35,18 +35,6 @@ streamlit run app.py
 - UI auto-refreshes every ~0.45s while agents run (`st.rerun`).
 - MCP tools live under `tools_impl.py` / server `mcp_server.py`; activity rows append to `AgentState.activity_log` for audit narratives.
 - Set `AGENT_DEFAULT_PROVIDER=openai|gemini` to bias planner defaults (per-turn overrides still emanate from `AgentDecision.provider_choice`).
-
-## Logs
-
-Everything the agent does is persisted under `logs/` (git-ignored) by `logging_setup.py`:
-
-- `logs/app.log` — rolling history (5 MB × 5 backups) for the Streamlit process and the agent worker thread.
-- `logs/mcp.log` — rolling history for the MCP tool subprocess.
-- `logs/run-<UTC>-<role>-<pid>.log` — one fresh file per process launch, ideal for inspecting a single session end-to-end.
-
-Each `AgentActivityRecord` (phase changes, planner reasoning, LLM call traces, MCP tool starts/finishes, errors) is mirrored from the in-memory `AgentState.activity_log` into these files. Tune verbosity with `LOG_LEVEL` (file, default `DEBUG`) and `LOG_CONSOLE_LEVEL` (stderr, default `INFO`).
-
-
 
 ## Prompt test results from perplexity based on prompt_guidance.md
 
