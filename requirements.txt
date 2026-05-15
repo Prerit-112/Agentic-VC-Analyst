@@ -1,0 +1,9 @@
+mcp>=1.2
+pydantic>=2
+openai>=1.40
+google-genai
+streamlit>=1.39
+python-dotenv
+httpx
+tenacity
+anyio

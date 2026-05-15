@@ -1,0 +1,67 @@
+# ── Secrets / local env ─────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ── Python bytecode / caches ────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+
+# ── Virtual environments ────────────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# ── Build / packaging artifacts ─────────────────────────────────────
+build/
+dist/
+*.egg
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+*.manifest
+*.spec
+
+# ── Test / type-check / lint caches ─────────────────────────────────
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.hypothesis/
+
+# ── Logs (kept on disk, not committed) ──────────────────────────────
+logs/
+*.log
+
+# ── Local SQLite scratch (Gemini RPM accounting, etc.) ──────────────
+*.sqlite3
+*.sqlite3-journal
+*.db
+
+# ── Streamlit local state ───────────────────────────────────────────
+.streamlit/secrets.toml
+
+# ── Editor / OS noise ───────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Jupyter scratch ─────────────────────────────────────────────────
+.ipynb_checkpoints/
+
+# ── Misc local downloads from the app ───────────────────────────────
+agent_activity_log.json
+final_report.json
